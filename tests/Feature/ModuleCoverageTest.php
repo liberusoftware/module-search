@@ -35,7 +35,7 @@ it('covers IndexableRegistry, SearcherRegistry, LocalSearchIndexer, and SearchSe
         ->toThrow(InvalidArgumentException::class, 'Search type [docs] already exists.');
 
     $localIndexer = new LocalSearchIndexer();
-    $localIndexer->index('docs', (object) ['id' => 1]);
+    $localIndexer->index('docs', new TestUser());
     $localIndexer->remove('docs', 1);
     $localIndexer->flush('docs');
 });
